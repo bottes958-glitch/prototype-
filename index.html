@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010"><meta name="description" content="Suivi et analyse statistique de résultats de roulette.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"><title>Spinova — Roulette Tracker</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">S</span><div><b>SPINOVA</b><small>ROULETTE TRACKER</small></div></div><div class="top-actions"><select id="language" aria-label="Language"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="pl">PL</option><option value="ru">RU</option><option value="tr">TR</option></select><span class="local-pill" id="saveState">● Local</span></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow" data-i18n="eyebrow">TABLEAU DE BORD</p><h1 data-i18n="title">Chaque tirage compte.</h1><p class="muted" data-i18n="subtitle">Enregistre les résultats et observe les tendances — sans prétendre prédire le hasard.</p></div><div class="hero-stat"><span data-i18n="totalSpins">TIRAGES ENREGISTRÉS</span><strong id="totalCount">0</strong></div></section>
+<nav class="tabs"><button class="tab active" data-tab="entry" data-i18n="tabEntry">Saisie</button><button class="tab" data-tab="analysis" data-i18n="tabAnalysis">Analyse</button><button class="tab" data-tab="history" data-i18n="tabHistory">Historique</button></nav>
+<section id="entry" class="panel active">
+<div class="section-head"><div><p class="eyebrow" data-i18n="quickEntry">SAISIE RAPIDE</p><h2 data-i18n="chooseNumber">Choisis le numéro sorti</h2></div><span class="hint" data-i18n="autoColor">La couleur est calculée automatiquement</span></div>
+<div class="number-grid" id="numberGrid"></div>
+<div class="entry-footer"><div class="last-result"><span data-i18n="lastResult">Dernier résultat</span><strong id="lastResult">—</strong><small id="lastColor">—</small></div><button class="btn secondary" id="undoBtn" disabled data-i18n="undo">Annuler le dernier</button></div>
+</section>
+<section id="analysis" class="panel">
+<div class="section-head"><div><p class="eyebrow" data-i18n="liveAnalysis">ANALYSE ÉVOLUTIVE</p><h2 data-i18n="trends">Tendances observées</h2></div><span class="live-dot" data-i18n="updatedLive">Actualisé à chaque tirage</span></div>
+<div class="metric-grid"><article class="metric"><span data-i18n="last10">10 DERNIERS</span><strong id="n10">0/10</strong><small data-i18n="shortWindow">Fenêtre courte</small></article><article class="metric"><span data-i18n="last50">50 DERNIERS</span><strong id="n50">0/50</strong><small data-i18n="longWindow">Fenêtre principale</small></article><article class="metric"><span data-i18n="prev50">50 PRÉCÉDENTS</span><strong id="prev50Count">0/50</strong><small data-i18n="comparison">Pour comparaison</small></article></div>
+<div class="card"><div class="card-head"><h3 data-i18n="colorBreakdown">Répartition des couleurs</h3><span class="muted" id="sampleSize">0 tirage(s)</span></div><div class="stackbar"><span id="redBar"></span><span id="blackBar"></span><span id="greenBar"></span></div><div class="legend"><span><i class="dot red"></i><b data-i18n="red">Rouge</b> <strong id="redPct">0%</strong></span><span><i class="dot black"></i><b data-i18n="black">Noir</b> <strong id="blackPct">0%</strong></span><span><i class="dot green"></i><b data-i18n="green">Vert</b> <strong id="greenPct">0%</strong></span></div></div>
+<div class="two-col"><div class="card"><h3 data-i18n="hotNumbers">Numéros les plus fréquents</h3><div id="hotNumbers" class="rank-list empty">Ajoute des tirages pour commencer.</div></div><div class="card"><h3 data-i18n="coldNumbers">Numéros les moins fréquents</h3><div id="coldNumbers" class="rank-list empty">Ajoute des tirages pour commencer.</div></div></div>
+<div class="card"><div class="card-head"><h3 data-i18n="compareWindows">Évolution : 10 vs 50 vs précédent 50</h3><span class="muted" data-i18n="descriptiveOnly">Descriptif uniquement</span></div><div id="comparison" class="comparison"></div></div>
+<div class="card"><h3 data-i18n="recentSequence">Séquence récente</h3><div id="sequence" class="sequence"></div></div>
+<p class="disclaimer" data-i18n="disclaimer">Les tirages de roulette sont indépendants. Les fréquences passées ne permettent pas de connaître le prochain résultat et ne constituent pas un conseil de mise.</p>
+</section>
+<section id="history" class="panel">
+<div class="section-head"><div><p class="eyebrow" data-i18n="yourHistory">TON HISTORIQUE</p><h2 data-i18n="allResults">Tous les résultats</h2></div><div class="history-actions"><button class="btn secondary" id="exportBtn" data-i18n="export">Exporter CSV</button><button class="btn danger" id="clearBtn" data-i18n="clear">Tout effacer</button></div></div>
+<div id="historyList" class="history-list"><p class="muted" data-i18n="emptyHistory">Aucun tirage enregistré.</p></div>
+</section>
+</main>
+<footer><span>SPINOVA <span class="gold">●</span> Prototype</span><span data-i18n="localNotice">Données enregistrées sur cet appareil</span></footer>
+<script src="app.js"></script>
+</body></html>
